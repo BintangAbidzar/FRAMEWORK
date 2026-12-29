@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, ChevronRight, GraduationCap, UsersRound, Shap
 import { Link } from "react-router-dom";
 import type { Berita, Layanan, Profil } from "../types/api";
 import { formatTanggal } from "../lib/format";
+import { programImage } from "../lib/imageAssets";
 
 export function PageHeader({ section, title, description }: { section: string; title: string; description?: string }) {
   return <header className="pub-page-head"><div className="wrap">
@@ -60,8 +61,9 @@ export function Stats({ profile }: { profile: Profil }) {
   </div>)}</dl>;
 }
 export function ProgramCard({ program, position }: { program: Layanan; position?: number }) {
+  const image = program.gambar || programImage(program.nama);
   return <Link to={"/layanan/" + program.slug} className={"program-tile" + (position ? " program-cover" : "")}>
-    <div className="tile-art"><Artwork src={program.gambar} alt="" fallback="learning" /></div>
+    <div className="tile-art"><Artwork src={image} alt="" fallback="learning" /></div>
     <div className="tile-body">
       <span className="pub-overline">{position ? String(position).padStart(2, "0") : program.kategori}</span>
       <h3>{program.nama}</h3><p>{program.ringkasan}</p><span className="tile-arrow" aria-hidden><ArrowUpRight size={20}/></span>
